@@ -1630,7 +1630,7 @@ _KMS_CREDENTIAL_WORDS = (
 )
 
 
-class _CustomerKmsRequest(BaseModel):
+class _KmsEntrySetup(BaseModel):
     @root_validator(pre=True)
     def reject_credentials(cls, values):
         for name in values:
@@ -1644,13 +1644,22 @@ class _CustomerKmsRequest(BaseModel):
         extra = "forbid"
 
 
-class CustomerKmsConfigRequest(_CustomerKmsRequest):
+class KmsEntryRequest(_KmsEntrySetup):
     provider: str
     key_identifier: str
     customer_identity: str
 
 
-class CustomerKmsConfigChangeRequest(_CustomerKmsRequest):
+class KmsEntryChangeRequest(_KmsEntrySetup):
     provider: Optional[str] = None
     key_identifier: Optional[str] = None
     customer_identity: Optional[str] = None
+
+
+class KmsItemRequest(BaseModel):
+    llm_type: str
+    field: str
+    value: str
+
+    class Config:
+        extra = "forbid"
